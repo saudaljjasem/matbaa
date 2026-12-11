@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مطبعة الصف | أ. سعود العنزي</title>
+<meta name="claude:search" content="أداة للمعلمين تكتب فيها أسماء الطلاب مرة وحدة وتطبع بطاقات طلاب بمستويات، شهادات شكر وتقدير، كوبونات تحفيز، بوستر نجم الأسبوع، رسائل فخر لولي الأمر، وبطاقات أسماء للطاولات. واجهة سوداء وذهبية عربية، مع نسخ ملونة واقتصادية للطباعة على A4.">
+<meta name="description" content="مطبعة الصف: اكتب أسماء طلابك مرة وحدة، واطبع بطاقات الطلاب وشهادات التقدير والكوبونات ونجم الأسبوع ورسائل الفخر وبطاقات الطاولات. مجانًا وبدون تسجيل.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مطبعة الصف 🎁 هدية مجانية لكل معلم ومعلمة">
+<meta property="og:description" content="اكتب أسماء طلابك مرة وحدة، واطبع بطاقات الطلاب وشهادات التقدير والكوبونات ونجم الأسبوع ورسائل الفخر وبطاقات الطاولات. مجانًا وبدون تسجيل.">
+<meta property="og:image" content="https://saudaljjasem.github.io/matbaa/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:PX;src:url(fonts/plex700.woff2) format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:PX;src:url(fonts/plex700l.woff2) format('woff2');font-weight:700;unicode-range:U+0000-00FF;font-display:block}
+@font-face{font-family:RQ;src:url(fonts/ruqaa.woff2) format('woff2');font-weight:700;font-display:block}
+:root{--bg1:#1d1a12;--bg2:#0f0e0a;--gold:#E2B85A;--gold2:#F3CF73;--dk:#14130E;--card:#1a1812;--line:rgba(226,184,90,.35);--txt:#f3efe4;--mut:#bdb39b;--ok:#3BC373}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:var(--txt);min-height:100vh;background:radial-gradient(circle at 50% 0%,rgba(246,212,126,.16),transparent 55%),radial-gradient(rgba(226,184,90,.08) 2px,transparent 2.5px) 0 0/34px 34px,linear-gradient(var(--bg1),var(--bg2))}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer;border:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:var(--gold);display:grid;place-items:center;font-size:28px;box-shadow:0 0 16px rgba(246,212,126,.4)}
+.brand h1{font-size:clamp(20px,2.4vw,28px);font-weight:700}
+.brand small{display:block;color:var(--mut);font-size:14px;font-weight:600}
+.seg{display:inline-flex;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--txt);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700}
+.seg button.on{background:var(--gold);color:var(--dk)}
+.tops{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+main{padding:14px clamp(16px,3vw,32px) 40px;max-width:1300px;margin:0 auto}
+.box{background:rgba(26,24,18,.88);border:1.5px solid var(--line);border-radius:28px;padding:clamp(16px,2.5vw,26px);margin-bottom:18px}
+.box h2{font-size:22px;color:var(--gold2);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.t{display:block;font-weight:700;margin-bottom:6px;color:var(--gold2);font-size:15px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;background:#0f0e0a;color:var(--txt);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px}
+textarea{min-height:170px;resize:vertical;line-height:1.7;font-size:17px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold)}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-left:38px!important;background:#0f0e0a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23E2B85A' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left 14px center!important;border-color:rgba(226,184,90,.6)!important}
+.hint{color:var(--mut);font-size:14px;margin-top:6px;line-height:1.6}
+.btn{background:var(--gold);color:var(--dk);font-weight:700;font-size:18px;border-radius:16px;padding:12px 22px;box-shadow:0 6px 24px rgba(226,184,90,.3)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1.5px solid var(--line);box-shadow:none}
+.btn.sm{font-size:15px;padding:8px 14px;border-radius:12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+nav{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 0 14px}
+nav::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);color:var(--txt);border-radius:999px;padding:10px 18px;font-size:16px;font-weight:700}
+.tab.on{background:var(--gold);color:var(--dk);border-color:var(--gold);box-shadow:0 0 24px rgba(246,212,126,.35)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.stu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:8px;max-height:360px;overflow:auto;padding:2px}
+.stu .r{display:flex;align-items:center;gap:8px;background:#0f0e0a;border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:700;font-size:15px}
+.stu .r input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
+.stu .r .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stu .r select{width:auto;padding:5px 8px;font-size:14px;border-radius:10px}
+.sc6{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
+.sc6 input{padding:4px;text-align:center;font-size:14px;border-radius:8px}
+details.ed{grid-column:1/-1;background:#0f0e0a;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+details.ed summary{cursor:pointer;font-weight:700;color:var(--gold2)}
+.dsg{display:flex;gap:8px;flex-wrap:wrap}
+.dsg button{background:#0f0e0a;color:var(--txt);border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px}
+.dsg button.on{border-color:var(--gold);color:var(--dk);background:var(--gold)}
+.pv{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:16px;padding:16px;background:rgba(0,0,0,.25);border-radius:20px;min-height:120px}
+.pv .sheet{zoom:.42;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+@media(max-width:600px){.pv{padding:10px}.pv .sheet{zoom:.38}.pv .sheet.land{zoom:.27}}
+@media(max-width:1024px){input,select,textarea{font-size:16px!important}}
+.empty{color:var(--mut);text-align:center;padding:30px;font-weight:700}
+.cnt{color:var(--mut);font-weight:700;font-size:15px}
+.imp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+footer{text-align:center;color:var(--mut);padding:20px;font-size:14px}
+footer a{color:var(--gold2)}
+.toast{opacity:0;position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--gold);color:var(--dk);font-weight:700;padding:12px 22px;border-radius:14px;transition:.3s;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.priv{display:flex;gap:8px;align-items:center;color:var(--ok);font-weight:700;font-size:14px;margin-top:8px}
+
+/* ================= PRINT SHEETS ================= */
+.sheet{position:relative;width:793.7px;height:1122.5px;background:#fff;overflow:hidden;contain:strict;flex:none;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet.land{width:1122.5px;height:793.7px}
+.sheet>.in{position:absolute;top:0;left:0;width:1240px;height:1754px;zoom:.64008;font-family:PX,'Noto Color Emoji',sans-serif;font-weight:700;color:#222}
+.sheet.land>.in{width:1754px;height:1240px}
+.in .page{position:absolute;inset:40px 34px 60px;display:grid;grid-template-columns:1fr 1fr}
+.in .slot{position:relative;border:2px dashed #aaa;margin:5px;display:flex;align-items:center;justify-content:center}
+.in .cut{position:absolute;top:-17px;right:10px;font-size:22px;color:#888;background:#fff;padding:0 4px;line-height:1}
+.in .foot{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:19px;color:#999}
+
+/* --- student cards --- */
+.card{width:560px;height:800px;position:relative}
+.card .sh,.card .inn,.card .shine{position:absolute;clip-path:var(--clip)}
+.card .sh{inset:0;background:var(--g)}
+.card .inn{inset:var(--bw);background:var(--g2)}
+.card .shine{inset:var(--bw)}
+.card .c{position:absolute;inset:0;color:var(--t);text-align:center}
+.card .bd{position:absolute;left:50%;transform:translateX(-50%);background:var(--t);color:var(--bdc);font-size:26px;padding:6px 26px;border-radius:30px;white-space:nowrap}
+.card .line{position:absolute;left:90px;right:90px;height:3px;background:var(--t);opacity:.35}
+.card .st{position:absolute;display:grid;grid-template-columns:repeat(3,1fr);row-gap:14px}
+.card .st div{display:flex;flex-direction:column;align-items:center}
+.card .st b{font-size:48px;line-height:1.05}
+.card .st i{font-style:normal;font-size:22px;opacity:.85;white-space:nowrap}
+.card .tch{position:absolute;right:20px;left:20px;font-size:20px;opacity:.75;white-space:nowrap;overflow:hidden}
+.card .cls{position:absolute;min-width:110px;padding:2px 12px;font-size:24px;border:3px solid var(--t);border-radius:40px;white-space:nowrap}
+.card .name{position:absolute;right:20px;left:20px;font-size:78px;line-height:1.2;white-space:nowrap}
+.card .lvl{position:absolute;right:0;left:0;font-size:24px;opacity:.9}
+.pc{--clip:polygon(50% 0,100% 6%,100% 80%,50% 100%,0 80%,0 6%);--bw:16px}
+.pc .shine{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 26px,rgba(255,255,255,.07) 26px 30px),linear-gradient(160deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 35%)}
+.pc .lvl{top:64px}.pc .rate{position:absolute;top:96px;right:70px;font-size:120px;line-height:1}
+.pc .cls{top:228px;right:58px}
+.pc .emb{position:absolute;top:108px;left:70px;width:130px;height:130px;border-radius:50%;border:5px solid var(--t);display:flex;align-items:center;justify-content:center}
+.pc .name{top:296px}.pc .bd{top:408px}.pc .line{top:470px}.pc .st{top:480px;left:84px;right:84px;row-gap:8px}.pc .tch{bottom:96px;left:120px;right:120px}
+.pc.legend .shine{background:repeating-linear-gradient(115deg,rgba(243,207,115,0) 0 26px,rgba(243,207,115,.06) 26px 30px),radial-gradient(circle at 50% 30%,rgba(243,207,115,.35),rgba(0,0,0,0) 55%)}
+.jc{--clip:polygon(18% 0,82% 0,100% 12%,100% 88%,82% 100%,18% 100%,0 88%,0 12%);--bw:14px}
+.jc .shine{background:conic-gradient(from 200deg at 50% 22%,rgba(255,255,255,0),rgba(255,255,255,.18),rgba(255,255,255,0),rgba(255,255,255,.12),rgba(255,255,255,0),rgba(255,255,255,.16),rgba(255,255,255,0))}
+.jc .lvl{top:40px}.jc .gem{position:absolute;top:78px;left:50%;transform:translateX(-50%);width:190px;height:190px}
+.jc .rate{position:absolute;top:110px;right:58px;font-size:72px;line-height:1}.jc .rl{position:absolute;top:190px;right:50px;width:100px;font-size:20px;opacity:.85}
+.jc .cls{top:130px;left:42px}
+.jc .name{top:288px}.jc .bd{top:400px}.jc .line{top:462px}.jc .st{top:484px;left:60px;right:60px}.jc .tch{bottom:40px}
+.spark{position:absolute;color:#fff;text-shadow:0 0 12px #fff}
+.eco .card .shine{display:none}
+.eco .gem svg *{fill:#fff!important;stroke:#222!important;stroke-width:3}
+
+/* --- certificate --- */
+.ct{position:absolute;inset:0}
+.ct .ctr{position:absolute;left:0;right:0;text-align:center}
+.ct .sig{position:absolute;bottom:150px;width:380px;text-align:center;font-size:26px}
+.ct .sig .l{border-top:3px solid currentColor;margin-bottom:10px;opacity:.6}
+.ct .sig small{display:block;font-size:22px;opacity:.7;margin-bottom:4px}
+.ct .sch{top:96px;font-size:28px;opacity:.75}
+.ct .sub{font-size:34px}.ct .name{font-size:150px;line-height:1.1;white-space:nowrap}.ct .cl{font-size:34px}.ct .rsn{font-size:40px}.ct .wish{font-size:32px}
+.d1{background:#fbf6ea;color:#3a2a10}
+.d1 .f1{position:absolute;inset:40px;border:10px solid #C9962F}.d1 .f2{position:absolute;inset:64px;border:3px solid #C9962F}
+.d1 .corner{position:absolute;width:150px;height:150px}
+.d1 .title{top:150px;font-family:RQ;font-size:140px;color:#a87a26;line-height:1}
+.d1 .sub{top:320px;color:#7a5a24}.d1 .name{top:400px;font-family:RQ;color:#2a1d05}.d1 .cl{top:585px;color:#7a5a24}
+.d1 .rsn{top:650px}.d1 .rsn span{background:#C9962F;color:#fff;padding:6px 34px;border-radius:40px}.d1 .wish{top:745px;color:#7a5a24}
+.d1 .seal,.d2 .seal{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;width:200px;height:200px}
+.d2{background:radial-gradient(ellipse at 50% 0%,#3a2f15 0%,#1d1a12 45%,#0f0e0a 100%);color:#f2ead2}
+.d2 .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(243,207,115,.10) 2px,transparent 2px);background-size:34px 34px}
+.d2 .f1{position:absolute;inset:44px;border:4px solid #E2B85A;border-radius:40px}
+.d2 .band{position:absolute;top:0;right:180px;width:120px;height:300px;background:linear-gradient(#F6D47E,#C9962F);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.d2 .band b{position:absolute;top:120px;left:0;right:0;text-align:center;font-size:70px;color:#14130E}
+.d2 .sch{top:80px}.d2 .title{top:130px;font-size:110px;color:#F3CF73}
+.d2 .sub{top:300px;color:#cdbf98}.d2 .name{top:375px;color:#fff}.d2 .cl{top:575px;color:#cdbf98}
+.d2 .rsn{top:645px}.d2 .rsn span{border:3px solid #E2B85A;color:#F3CF73;padding:6px 34px;border-radius:40px}.d2 .wish{top:740px;color:#cdbf98}
+.d3{background:#fffdf7;color:#2b3a55}
+.d3 .f1{position:absolute;inset:36px;border-radius:50px;border:14px solid transparent;background:linear-gradient(#fffdf7,#fffdf7) padding-box,linear-gradient(90deg,#ff8a8a,#ffc65c,#7bd88f,#5cc6ff,#b28cff) border-box}
+.d3 .conf{position:absolute;inset:0}
+.d3 .title{top:120px;font-size:120px;color:#ff7a59}.d3 .title em{font-style:normal;color:#5c9dff}
+.d3 .sub{top:290px;color:#5b6b88}.d3 .name{top:360px}.d3 .cl{top:560px;color:#5b6b88}
+.d3 .rsn{top:630px}.d3 .rsn span{background:#ffc65c;color:#2b3a55;padding:8px 34px;border-radius:40px}.d3 .wish{top:725px;color:#5b6b88}
+.d3 .star{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;width:190px;height:190px}
+.eco .ct{background:#fff!important;color:#222!important}
+.eco .ct .f1,.eco .ct .f2{border-color:#222!important;background:none!important}
+.eco .d3 .f1{border:8px solid #222!important;background:none!important}
+.eco .ct .title,.eco .ct .title em{color:#fff!important;-webkit-text-stroke:3px #222;text-shadow:none}
+.eco .d1 .title{color:#222!important;-webkit-text-stroke:0}
+.eco .ct .sub,.eco .ct .cl,.eco .ct .wish,.eco .ct .name{color:#222!important}
+.eco .ct .rsn span{background:#fff!important;color:#222!important;border:3px solid #222!important}
+.eco .ct .dots,.eco .ct .band,.eco .ct .conf{display:none}
+.eco .ct .corner path,.eco .ct .corner circle{stroke:#222!important;fill:none}
+.eco .ct .seal *,.eco .ct .star *{fill:#fff!important;stroke:#222!important;stroke-width:3}
+.eco .ct .star text{fill:#222!important;stroke:none!important}
+
+/* --- coupons --- */
+.in .page.c8{grid-template-rows:repeat(4,1fr)}
+.cp{position:relative;width:556px;height:384px;border-radius:26px;display:flex;overflow:hidden;background:var(--bg);color:var(--t)}
+.cp .stub{width:110px;flex:none;background:var(--dk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--st);position:relative}
+.cp .stub::after{content:'';position:absolute;left:-1px;top:16px;bottom:16px;border-left:4px dotted rgba(255,255,255,.7)}
+.cp .lb{font-size:18px;opacity:.85}.cp .no{font-size:34px}.cp .scl{font-size:18px;opacity:.85;margin-top:6px;text-align:center;padding:0 4px}
+.cp .main{flex:1;min-width:0;position:relative;padding:22px 26px 0 22px}
+.cp .tag{font-size:19px;opacity:.75}
+.cp .hd{display:flex;align-items:center;gap:14px;margin-top:6px}
+.cp .ic{width:84px;height:84px;border-radius:50%;background:var(--ic);display:flex;align-items:center;justify-content:center;font-size:48px;flex:none}
+.cp .tt{font-size:38px;line-height:1.15}
+.cp .ds{font-size:22px;margin-top:12px;opacity:.85;line-height:1.5;overflow-wrap:anywhere;max-height:70px;overflow:hidden}
+.cp .fl{position:absolute;bottom:22px;right:22px;left:26px;display:flex;gap:18px;font-size:18px}
+.cp .fl div{flex:1}.cp .fl .u{border-bottom:2px solid currentColor;opacity:.6;height:26px;margin-top:2px}
+.cp .brand2{position:absolute;top:14px;left:18px;font-size:15px;opacity:.55}
+.eco .cp{--bg:#fff!important;--dk:#fff!important;--t:#222!important;--st:#222!important;--ic:#fff!important;border:4px solid #222}
+.eco .cp .stub::after{border-left-color:#222}
+.eco .cp .ic{border:3px solid #222;filter:grayscale(1) contrast(1.3)}
+
+/* --- star of week --- */
+.sw{position:absolute;inset:0;background:#fffaf0;color:#2a1d05;overflow:hidden}
+.sw .rays{position:absolute;left:50%;top:760px;width:2400px;height:2400px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(226,184,90,.16) 0 7.5deg,rgba(226,184,90,0) 7.5deg 15deg)}
+.sw .fr{position:absolute;inset:36px;border:10px solid #C9962F;border-radius:40px}
+.sw .ctr{position:absolute;left:0;right:0;text-align:center}
+.sw .top{top:110px;font-size:34px;color:#7a5a24}
+.sw .title{top:160px;font-size:150px;color:#C9962F;line-height:1.1;text-shadow:0 4px 0 #8f6215}
+.sw .bigstar{position:absolute;left:50%;top:400px;transform:translateX(-50%);width:820px;height:780px}
+.sw .name{top:700px;font-size:120px;white-space:nowrap}
+.sw .cl{top:860px;font-size:36px;color:#5a3d0a}
+.sw .why{top:1210px;font-size:40px}
+.sw .why span{display:inline-block;background:#2a1d05;color:#F6D47E;padding:10px 40px;border-radius:50px;margin-top:14px;font-size:44px;max-width:1000px}
+.sw .week{top:1420px;font-size:34px;color:#7a5a24}
+.sw .sig{position:absolute;bottom:120px;width:400px;text-align:center;font-size:28px}
+.sw .sig small{display:block;font-size:22px;opacity:.7;margin-bottom:4px}.sw .sig .l{border-top:3px solid currentColor;opacity:.5;margin-bottom:8px}
+.sw .conf{position:absolute;inset:0}
+.eco .sw{background:#fff;color:#222}
+.eco .sw .rays{background:repeating-conic-gradient(from 0deg,rgba(0,0,0,.06) 0 7.5deg,rgba(0,0,0,0) 7.5deg 15deg)}
+.eco .sw .fr{border-color:#222}
+.eco .sw .title{color:#fff;-webkit-text-stroke:5px #222;text-shadow:none}
+.eco .sw .top,.eco .sw .cl,.eco .sw .week{color:#444}
+.eco .sw .why span{background:#fff;color:#222;border:4px solid #222}
+
+/* --- pride notes --- */
+.in .page.p4{grid-template-rows:1fr 1fr}
+.pn{position:relative;width:560px;height:780px;border-radius:30px;background:var(--bg);color:#2b2b2b;overflow:hidden;text-align:center;border:5px solid var(--ac)}
+.pn .hd{background:var(--ac);color:#fff;padding:26px 0 22px}
+.pn .em{font-size:64px;line-height:1}.pn .t{font-size:56px;line-height:1.2;margin-top:6px}
+.pn .to{margin-top:30px;font-size:24px;color:#666}
+.pn .nm{font-size:64px;color:var(--dk);margin-top:4px;white-space:nowrap}
+.pn .cl{font-size:22px;color:#777}
+.pn .tx{font-size:26px;margin:26px 40px 0;line-height:1.6}
+.pn .rs{display:inline-block;margin-top:14px;background:var(--lt);color:var(--dk);padding:10px 26px;border-radius:24px;font-size:30px;line-height:1.4;max-width:470px}
+.pn .th{font-size:24px;color:#555;margin-top:26px}
+.pn .sg{position:absolute;bottom:34px;left:36px;right:36px;display:flex;gap:30px;font-size:20px;color:#555}
+.pn .sg div{flex:1}.pn .sg .u{border-bottom:2px solid #999;height:30px;margin-bottom:4px;font-size:24px;color:#2b2b2b}
+.eco .pn{--bg:#fff!important;--ac:#222!important;--dk:#222!important;--lt:#fff!important}
+.eco .pn .hd{background:#fff;color:#222;border-bottom:4px solid #222}
+.eco .pn .rs{border:3px solid #222}.eco .pn .em{filter:grayscale(1) contrast(1.3)}
+
+/* --- desk tents --- */
+.in .page.d2r{grid-template-columns:1fr;grid-template-rows:1fr 1fr;inset:30px 30px 60px}
+.tent{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;overflow:hidden}
+.tent .fold{position:absolute;left:0;right:0;top:50%;border-top:3px dashed #888;z-index:2}
+.tent .fold span{position:absolute;left:20px;top:-16px;background:#fff;padding:0 8px;font-size:20px;color:#888}
+.tent .face{position:relative;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--dk)}
+.tent .face.back{transform:rotate(180deg)}
+.tent .nm{font-size:150px;line-height:1.1;white-space:nowrap}
+.tent .cl{font-size:30px;opacity:.75;margin-top:4px}
+.tent .mt{font-size:62px;text-align:center}.tent .mt small{display:block;font-size:30px;opacity:.75;margin-top:6px}
+.tent .bar{position:absolute;bottom:0;left:0;right:0;height:26px;background:var(--ac)}
+.tent .dec{position:absolute;font-size:56px}
+.eco .tent .face{--bg:#fff!important;--dk:#222!important;--ac:#222!important}
+.eco .tent .nm{color:#fff;-webkit-text-stroke:5px #222}
+.eco .tent .dec{filter:grayscale(1) contrast(1.3)}
+.eco .tent .bar{display:none}
+
+@page{size:A4 portrait;margin:0}
+@media print{
+ body{background:#fff!important}
+ header,main,footer,.toast{display:none!important}
+ main{padding:0;max-width:none}
+ #printArea{display:block!important}
+ #printArea .sheet{zoom:1;box-shadow:none;break-after:page;page-break-after:always}
+ #printArea .sheet.land{width:793.7px;height:1122.5px}
+ #printArea .sheet.land>.in{transform-origin:0 0;transform:translateX(1240px) rotate(90deg)}
+}
+#printArea{display:none}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">⭐</div><div><h1>مطبعة الصف</h1><small>أسماء طلابك مرة وحدة… وكل شي ينطبع جاهز</small></div></div>
+ <div class="tops">
+  <div class="seg" id="gSeg"><button data-g="b">👦 بنين</button><button data-g="g">👧 بنات</button></div>
+  <div class="seg" id="eSeg"><button data-e="0">🎨 ملوّن</button><button data-e="1">🖤 اقتصادي</button></div>
+ </div>
+</header>
+<main>
+ <section class="box">
+  <h2>١. بيانات صفّك</h2>
+  <div class="grid">
+   <div><label class="t">اسم المعلم / المعلمة</label><input type="text" id="tch" placeholder="مثال: أ. سعود"></div>
+   <div><label class="t">أنا</label><div class="seg" id="tgSeg"><button data-tg="m">معلم</button><button data-tg="f">معلمة</button></div></div>
+   <div><label class="t">المادة</label><input type="text" id="sub" placeholder="مثال: التربية الإسلامية"></div>
+   <div><label class="t">اسم المدرسة</label><input type="text" id="sch" placeholder="مثال: مدرسة الأمل الابتدائية"></div>
+   <div><label class="t">الصف</label><input type="text" id="cls" placeholder="مثال: خامس ٣"></div>
+  </div>
+  <div style="margin-top:14px"><label class="t">أسماء الطلاب (كل اسم بسطر)</label>
+   <textarea id="names" placeholder="بدر&#10;فهد&#10;يوسف"></textarea>
+   <div class="btns"><span class="cnt" id="cnt"></span><span id="impWrap"></span></div>
+   <div class="priv">🔒 الأسماء تنحفظ بجهازك بس… ما تنحفظ بمكان ثاني</div>
+  </div>
+ </section>
+
+ <section class="box">
+  <h2>٢. اختار شنو تطبع</h2>
+  <nav id="tabs">
+   <button class="tab" data-t="cards">🃏 بطاقات الطلاب</button>
+   <button class="tab" data-t="cert">🏅 شهادة تقدير</button>
+   <button class="tab" data-t="coup">🎟️ كوبونات</button>
+   <button class="tab" data-t="star">⭐ نجم الأسبوع</button>
+   <button class="tab" data-t="pride">💌 رسالة فخر</button>
+   <button class="tab" data-t="desk">🪧 بطاقات الطاولات</button>
+  </nav>
+  <div id="opts"></div>
+  <div class="btns"><button class="btn" id="printBtn">🖨️ اطبع</button><span class="cnt" id="pgCnt"></span></div>
+  <div class="hint">نصيحة: بنافذة الطباعة اختر الورق A4 وفعّل «Background graphics / رسومات الخلفية» عشان تطلع الألوان.</div>
+  <div class="pv" id="pv"></div>
+ </section>
+</main>
+<div id="printArea"></div>
+<footer>هدية مجانية من <a href="https://www.instagram.com/saudaljjasem" target="_blank" rel="noopener">أ. سعود العنزي @SaudAljjasem</a> · <a href="https://www.instagram.com/reel/DgktnEKvaIW/" target="_blank" rel="noopener">جرّب بعد: أدوات صفّي 👑</a></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- storage ---------- */
+const KEY='matbaa_v1';
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+const D={g:'b',eco:0,tg:'m',tch:'',sub:'',sch:'',cls:'',names:'',tab:'cards',
+ skills:['مشاركة','انضباط','واجبات','قراءة','تعاون','إبداع'],badge:'',tiers:{},scores:{},off:{},
+ cert:{d:1,rsn:0,custom:'',date:''},coup:{slots:[0,1,2,3,4,5,6,7],reward:'',pages:1,start:1},
+ star:{who:'',why:0,custom:'',week:''},pride:{rs:{},date:''},desk:{}};
+let S=Object.assign({},D,store.get());
+for(const k of ['cert','coup','star','pride'])S[k]=Object.assign({},D[k],S[k]||{});
+const save=()=>store.set(S);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const names=()=>{const c={};return S.names.split('\n').map(s=>s.trim().replace(/\u200B/g,'')).filter(Boolean).slice(0,60).map(n=>{c[n]=(c[n]||0)+1;return n+'\u200B'.repeat(c[n]-1)})};
+const dupN=n=>(n.match(/\u200B/g)||[]).length+1;
+const lbl=n=>esc(n)+(dupN(n)>1?` <small style="color:var(--mut)">(${ar(dupN(n))})</small>`:'');
+const on=n=>!S.off[n];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
+const today=()=>{const d=new Date();return ar(`${d.getDate()} / ${d.getMonth()+1} / ${d.getFullYear()}`)};
+/* gender helpers */
+const isG=()=>S.g==='g';const T=(b,g)=>isG()?g:b;
+const TCH=(m,f)=>S.tg==='f'?f:m;
+const tchLine=()=>[S.tch,S.sub].filter(Boolean).join(' — ');
+const clsTxt=()=>S.cls||'';
+
+/* ---------- CARDS ---------- */
+const TIERS={b:[['bronze','برونزي'],['silver','فضي'],['gold','ذهبي'],['legend','أسطورة']],g:[['pearl','لؤلؤة'],['ruby','ياقوتة'],['diamond','ألماسة'],['crown','تاج']]};
+const DEF=[[66,64,68,62,70,65],[80,77,81,76,82,78],[95,93,96,92,94,97],[99,98,99,97,99,99]];
+const PAL={
+ bronze:{g:'linear-gradient(160deg,#f0b27e,#a5602f 55%,#6b371a)',g2:'linear-gradient(160deg,#e6a26c,#b06a36 50%,#7a4020)',t:'#3a1c0a',bdc:'#f3c79b'},
+ silver:{g:'linear-gradient(160deg,#ffffff,#b8c0ca 55%,#7a8491)',g2:'linear-gradient(160deg,#f4f6f8,#c4cbd3 50%,#8d96a2)',t:'#1d2530',bdc:'#e9edf2'},
+ gold:{g:'linear-gradient(160deg,#fff1b8,#E2B85A 50%,#8f6215)',g2:'linear-gradient(160deg,#fbe29a,#e6bb5c 45%,#a87a26)',t:'#2a1a03',bdc:'#F6D47E'},
+ legend:{g:'linear-gradient(160deg,#F6D47E,#C9962F 50%,#7a5512)',g2:'linear-gradient(160deg,#2a2416,#14120c 55%,#0a0906)',t:'#F3CF73',bdc:'#14130E'},
+ pearl:{g:'linear-gradient(160deg,#cdb3c6,#a98aa1 55%,#7f6178)',g2:'linear-gradient(160deg,#fffafc,#f1e2ea 50%,#dcc7d6)',t:'#4b2c45',bdc:'#fff2f7'},
+ ruby:{g:'linear-gradient(160deg,#f6b3c8,#d4588a 55%,#9a3a60)',g2:'linear-gradient(160deg,#f7a6bf,#dd6b95 50%,#b3476f)',t:'#fff6f9',bdc:'#b3476f'},
+ diamond:{g:'linear-gradient(160deg,#ffffff,#a9dcfb 55%,#4f9fd6)',g2:'linear-gradient(160deg,#f2fbff,#c2e8ff 45%,#77b9e6)',t:'#0d3352',bdc:'#e8f7ff',sp:1},
+ crown:{g:'linear-gradient(160deg,#F6D47E,#C9962F 50%,#7a5512)',g2:'linear-gradient(160deg,#3b1a52,#24103a 55%,#14081f)',t:'#F3CF73',bdc:'#24103a',sp:1},
+};
+const ECO={g:'#222',g2:'#fff',t:'#222',bdc:'#fff'};
+let UID=0;const GEM={
+ get pearl(){const u='pp'+(++UID);return `<svg viewBox="0 0 200 200"><defs><radialGradient id="${u}" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fbeff3"/><stop offset=".7" stop-color="#d9bfd0"/><stop offset="1" stop-color="#a5869f"/></radialGradient></defs><circle cx="100" cy="104" r="78" fill="url(#${u})" stroke="#8d6f88" stroke-width="4"/><ellipse cx="74" cy="72" rx="22" ry="14" fill="#fff" opacity=".9" transform="rotate(-30 74 72)"/></svg>`},
+ ruby:`<svg viewBox="0 0 200 200"><polygon points="50,40 150,40 185,85 100,185 15,85" fill="#b0124a"/><polygon points="50,40 150,40 130,85 70,85" fill="#ff6f9c"/><polygon points="15,85 70,85 100,185" fill="#c4175a"/><polygon points="185,85 130,85 100,185" fill="#7d0a33"/><polygon points="70,85 130,85 100,185" fill="#e02a6c"/><polygon points="50,40 70,85 15,85" fill="#ff8fb3"/><polygon points="150,40 185,85 130,85" fill="#d61e5e"/><polygon points="50,40 150,40 185,85 100,185 15,85" fill="none" stroke="#ffd1df" stroke-width="3"/></svg>`,
+ diamond:`<svg viewBox="0 0 200 200"><polygon points="50,40 150,40 185,85 100,185 15,85" fill="#9fdcff"/><polygon points="50,40 150,40 130,85 70,85" fill="#ffffff"/><polygon points="15,85 70,85 100,185" fill="#c9edff"/><polygon points="185,85 130,85 100,185" fill="#6fbbe8"/><polygon points="70,85 130,85 100,185" fill="#e6f7ff"/><polygon points="50,40 70,85 15,85" fill="#e9f8ff"/><polygon points="150,40 185,85 130,85" fill="#b5e3ff"/><polygon points="100,40 130,85 70,85" fill="#f4fbff"/><polygon points="50,40 150,40 185,85 100,185 15,85" fill="none" stroke="#fff" stroke-width="3"/></svg>`,
+ crown:`<svg viewBox="0 0 200 200"><polygon points="20,150 30,60 70,105 100,40 130,105 170,60 180,150" fill="#E2B85A" stroke="#fff3c4" stroke-width="4" stroke-linejoin="round"/><rect x="20" y="148" width="160" height="22" rx="6" fill="#C9962F" stroke="#fff3c4" stroke-width="3"/><circle cx="100" cy="40" r="11" fill="#ff6f9c"/><circle cx="30" cy="60" r="9" fill="#9fdcff"/><circle cx="170" cy="60" r="9" fill="#9fdcff"/><circle cx="100" cy="120" r="14" fill="#b0124a" stroke="#fff3c4" stroke-width="3"/><circle cx="60" cy="125" r="8" fill="#fff"/><circle cx="140" cy="125" r="8" fill="#fff"/></svg>`};
+const STAR='<svg viewBox="0 0 100 100" width="78" height="78" style="fill:var(--t)"><polygon points="50,6 62,38 96,38 68,58 79,92 50,72 21,92 32,58 4,38 38,38"/></svg>';
+const tierIdx=n=>S.tiers[n]??0;
+const scoresOf=n=>(S.scores[n]&&S.scores[n].length===6)?S.scores[n]:DEF[tierIdx(n)];
+const badge=()=>S.badge||T('بطل التعاون','بطلة التعاون');
+const fit=(s,base,max)=>{const L=[...s].length;return L>max?Math.round(base*max/L):base};
+function NM(n,o){const t=n.replace(/\u200B/g,'');const L=[...t].length;if(L<=o.max)return `<span style="font-size:${o.s}px">${esc(t)}</span>`;
+ const w=t.split(/\s+/);if(w.length<2)return `<span style="font-size:${Math.round(o.s*o.max/L)}px">${esc(t)}</span>`;
+ let b=null;for(let i=1;i<w.length;i++){const x=w.slice(0,i).join(' '),y=w.slice(i).join(' '),m=Math.max([...x].length,[...y].length);if(!b||m<b.m)b={x,y,m}}
+ const fs=Math.min(o.s2,Math.round(o.s2*o.max2/b.m));return `<span style="font-size:${fs}px;line-height:1.08;display:inline-block">${esc(b.x)}<br>${esc(b.y)}</span>`}
+function cardHTML(n){
+ const ti=tierIdx(n);const [key,lvl]=TIERS[S.g][ti];const c=S.eco?ECO:PAL[key];
+ const sc=scoresOf(n);const r=Math.round(sc.reduce((a,b)=>a+(+b||0),0)/6);
+ const st=S.skills.map((k,i)=>`<div><b>${ar(sc[i]??'')}</b><i>${esc(k)}</i></div>`).join('');
+ const v=`--g:${c.g};--g2:${c.g2};--t:${c.t};--bdc:${c.bdc}`;
+ const nm=`<div class="name">${NM(n,{s:78,max:7,s2:50,max2:11})}</div>`;
+ const cl=clsTxt()?`<div class="cls">${esc(clsTxt())}</div>`:'';
+ if(!isG())return `<div class="card pc ${key==='legend'?'legend':''}" style="${v}"><div class="sh"></div><div class="inn"></div><div class="shine"></div><div class="c"><div class="lvl">${lvl}</div><div class="rate">${ar(r)}</div>${cl}<div class="emb">${STAR}</div>${nm}<div class="bd">★ ${esc(badge())}</div><div class="line"></div><div class="st">${st}</div><div class="tch">${esc(tchLine())}</div></div></div>`;
+ const sp=(PAL[key].sp&&!S.eco)?'<span class="spark" style="top:70px;left:150px;font-size:30px">✦</span><span class="spark" style="top:230px;left:380px;font-size:22px">✦</span><span class="spark" style="top:96px;left:390px;font-size:18px">✦</span>':'';
+ return `<div class="card jc" style="${v}"><div class="sh"></div><div class="inn"></div><div class="shine"></div><div class="c"><div class="lvl">${lvl}</div><div class="gem">${GEM[key]}</div><div class="rate">${ar(r)}</div><div class="rl">المستوى</div>${cl}${nm}<div class="bd">★ ${esc(badge())}</div><div class="line"></div><div class="st">${st}</div><div class="tch">${esc(tchLine())}</div>${sp}</div></div>`;
+}
+const foot='<div class="foot">مطبعة الصف · @SaudAljjasem</div>';
+const chunk=(a,k)=>{const r=[];for(let i=0;i<a.length;i+=k)r.push(a.slice(i,i+k));return r};
+function sheetsCards(){const L=names().filter(on);return chunk(L,4).map(g=>({html:`<div class="page" style="grid-template-rows:1fr 1fr;padding:0">${g.map(n=>`<div class="slot"><span class="cut">✂</span><div style="transform:scale(.93)">${cardHTML(n)}</div></div>`).join('')}</div>${foot}`}))}
+
+/* ---------- CERT ---------- */
+const RSN=[['التفوّق الدراسي','التفوّق الدراسي'],['التحسّن الملحوظ','التحسّن الملحوظ'],['حسن السلوك والانضباط','حسن السلوك والانضباط'],['المشاركة المتميّزة','المشاركة المتميّزة'],['التميّز بنهاية الفصل الدراسي','التميّز بنهاية الفصل الدراسي'],['تعاونه مع زملائه','تعاونها مع زميلاتها']];
+const rsnTxt=()=>S.cert.rsn==='c'?S.cert.custom:T(...RSN[S.cert.rsn]||RSN[0]);
+const corner=pos=>`<svg class="corner" style="${pos}" viewBox="0 0 150 150"><path d="M10 140 V40 Q10 10 40 10 H140" fill="none" stroke="#C9962F" stroke-width="6"/><path d="M28 140 V52 Q28 28 52 28 H140" fill="none" stroke="#C9962F" stroke-width="2"/><circle cx="40" cy="40" r="10" fill="#C9962F"/></svg>`;
+const seal=(f,st,s)=>`<svg class="seal" viewBox="0 0 200 200"><g fill="${s}">${Array.from({length:24},(_,i)=>`<polygon points="100,8 108,30 92,30" transform="rotate(${i*15} 100 100)"/>`).join('')}</g><circle cx="100" cy="100" r="72" fill="${f}" stroke="${s}" stroke-width="5"/><polygon points="100,62 110,90 140,90 116,108 125,136 100,119 75,136 84,108 60,90 90,90" fill="${st}"/></svg>`;
+function certHTML(n){const d=S.cert.d;
+ const sub=`${TCH('يسرّ معلم','يسرّ معلمة')} ${S.sub?esc('مادة '+S.sub):'الصف'} ${TCH('أن يتقدّم','أن تتقدّم')} بخالص الشكر والتقدير ${T('للطالب','للطالبة')}`;
+ const body=`<div class="ctr sub" style="top:${d==2?300:d==3?290:320}px">${sub}</div><div class="ctr name" style="top:${d==2?375:d==3?360:400}px">${NM(n,{s:150,max:12,s2:84,max2:14})}</div>${clsTxt()?`<div class="ctr cl" style="top:${d==2?575:d==3?560:585}px">${T('من الصف','من الصف')} ${esc(clsTxt())}</div>`:''}
+ <div class="ctr rsn" style="top:${d==2?645:d==3?630:650}px">وذلك لـ <span>${esc(rsnTxt())}</span></div><div class="ctr wish" style="top:${d==2?740:d==3?725:745}px">${T('متمنّين له دوام التوفيق والنجاح','متمنّين لها دوام التوفيق والنجاح')}</div>`;
+ const sigs=`<div class="sig" style="right:170px"><small>${TCH('المعلم','المعلمة')}</small><div class="l"></div>${esc(S.tch||'')}</div><div class="sig" style="left:170px"><small>التاريخ</small><div class="l"></div>${esc(S.cert.date||today())}</div>${S.sch?`<div class="ctr sch" style="${d==2?'top:80px':''}">${esc(S.sch)}</div>`:''}`;
+ if(d==1)return `<div class="ct d1"><div class="f1"></div><div class="f2"></div>${corner('top:52px;right:52px;transform:scaleX(-1)')}${corner('top:52px;left:52px')}${corner('bottom:52px;right:52px;transform:scale(-1,-1)')}${corner('bottom:52px;left:52px;transform:scaleY(-1)')}<div class="ctr title">شهادة شكر وتقدير</div>${body}${seal('#E2B85A','#fff6d8','#C9962F')}${sigs}</div>`;
+ if(d==2)return `<div class="ct d2"><div class="dots"></div><div class="f1"></div><div class="band"><b>★</b></div><div class="ctr title">شهادة شكر وتقدير</div>${body}${seal('#14130E','#F3CF73','#C9962F')}${sigs}</div>`;
+ const C=['#ff8a8a','#ffc65c','#7bd88f','#5cc6ff','#b28cff'];let s='';let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ for(let i=0;i<70;i++){const x=rnd()*1754,y=rnd()*1240;if(x>230&&x<1520&&y>110&&y<1120)continue;const c=C[i%5];s+=i%3?`<rect x="${x}" y="${y}" width="22" height="10" rx="3" fill="${c}" transform="rotate(${rnd()*360} ${x} ${y})"/>`:`<circle cx="${x}" cy="${y}" r="8" fill="${c}"/>`}
+ return `<div class="ct d3"><div class="f1"></div><svg class="conf" viewBox="0 0 1754 1240">${s}</svg><div class="ctr title">شهادة <em>شكر وتقدير</em> 🌟</div>${body}<svg class="star" viewBox="0 0 200 200"><polygon points="100,10 126,72 192,76 141,118 158,184 100,148 42,184 59,118 8,76 74,72" fill="#ffc65c" stroke="#ff9f43" stroke-width="6" stroke-linejoin="round"/><text x="100" y="122" font-family="PX" font-size="34" text-anchor="middle" fill="#7a4a00">${T('بطل','بطلة')}</text></svg>${sigs}</div>`}
+function sheetsCert(){return names().filter(on).map(n=>({land:1,html:certHTML(n)}))}
+
+/* ---------- COUPONS ---------- */
+const CP=[
+ {e:'🪑',t:()=>T('تقعد مكان ','تقعدين مكان ')+TCH('المعلم','المعلمة'),d:()=>'حصة كاملة على كرسي '+TCH('المعلم','المعلمة')+' 👑',bg:'#fff1e3',dk:'#e8743b',ic:'#ffd3b3',tx:'#5a2a0e'},
+ {e:'📝',t:()=>'إعفاء من واجب',d:()=>T('تختار واجب واحد وتنعفى منه','تختارين واجب واحد وتنعفين منه'),bg:'#e7f6ee',dk:'#2f9e63',ic:'#bfe8d0',tx:'#11402a'},
+ {e:'📍',t:()=>T('تختار مكانك','تختارين مكانج'),d:()=>T('تقعد بالمكان اللي تحبه يوم كامل','تقعدين بالمكان اللي تحبينه يوم كامل'),bg:'#e8f1ff',dk:'#3b6fd8',ic:'#c4d8ff',tx:'#13295a'},
+ {e:'🙋',t:()=>T('مساعد ','مساعدة ')+TCH('المعلم','المعلمة'),d:()=>T('توزّع الأوراق وترتّب الصف ليوم كامل','توزّعين الأوراق وترتّبين الصف ليوم كامل'),bg:'#f6ecff',dk:'#8a4fd6',ic:'#e2cbff',tx:'#3a1764'},
+ {e:'🎵',t:()=>T('تختار النشاط','تختارين النشاط'),d:()=>T('أنت تختار نشاط بداية الحصة','أنتِ تختارين نشاط بداية الحصة'),bg:'#ffeaf1',dk:'#d6457a',ic:'#ffc6da',tx:'#5c1330'},
+ {e:'⏰',t:()=>'٥ دقايق راحة',d:()=>T('خمس دقايق راحة زيادة على كيفك','خمس دقايق راحة زيادة على كيفج'),bg:'#e6f8fb',dk:'#1f9bb0',ic:'#bdeaf2',tx:'#0d3f48'},
+ {e:'⭐',t:()=>'نجمة إضافية',d:()=>'نجمة زيادة بلوحة النقاط',bg:'#fff8e1',dk:'#C9962F',ic:'#ffe7a3',tx:'#4a3505'},
+ {e:'🎁',t:()=>'كوبون مفاجأة',d:()=>S.coup.reward?esc(S.coup.reward):'المكافأة: ..............................',bg:'#f1f1f1',dk:'#14130E',ic:'#F6D47E',tx:'#14130E',st:'#F3CF73'}];
+const CPN=['تقعد مكان المعلم','إعفاء من واجب','تختار مكانك','مساعد المعلم','تختار النشاط','٥ دقايق راحة','نجمة إضافية','كوبون مفاجأة'];
+function sheetsCoup(){const out=[];let no=+S.coup.start||1;const P=Math.min(10,Math.max(1,+S.coup.pages||1));
+ for(let p=0;p<P;p++){out.push({html:`<div class="page c8">${S.coup.slots.map(k=>{const c=CP[k];const h=`<div class="slot"><span class="cut">✂</span><div class="cp" style="--bg:${c.bg};--dk:${c.dk};--ic:${c.ic};--t:${c.tx};--st:${c.st||'#fff'}"><div class="main"><div class="tag">كوبون مكافأة 🎁</div><div class="hd"><div class="ic">${c.e}</div><div class="tt">${c.t()}</div></div><div class="ds">${c.d()}</div><div class="fl"><div>${T('باسم الطالب','باسم الطالبة')}<div class="u"></div></div><div>توقيع ${TCH('المعلم','المعلمة')}<div class="u"></div></div></div></div><div class="stub"><div class="lb">رقم</div><div class="no">${ar(String(no).padStart(3,'0'))}</div><div class="scl">${esc(clsTxt())}</div></div></div></div>`;no++;return h}).join('')}</div>${foot}`})}
+ return out}
+
+/* ---------- STAR OF WEEK ---------- */
+const WHY=[['لأنه أكثر طالب شارك بالحصص','لأنها أكثر طالبة شاركت بالحصص'],['لأنه ساعد زملاءه طوال الأسبوع','لأنها ساعدت زميلاتها طوال الأسبوع'],['لأنه التزم بواجباته طوال الأسبوع','لأنها التزمت بواجباتها طوال الأسبوع'],['لأن مستواه تحسّن بشكل ملحوظ','لأن مستواها تحسّن بشكل ملحوظ'],['لأنه كان قدوة بأخلاقه','لأنها كانت قدوة بأخلاقها']];
+function sheetsStar(){const L=names();const n=S.star.who&&L.includes(S.star.who)?S.star.who:L[0];if(!n)return[];
+ const why=S.star.why==='c'?S.star.custom:T(...WHY[S.star.why]||WHY[0]);
+ const C=['#E2B85A','#F6D47E','#C9962F','#ff8a8a','#5cc6ff'];let s='';let seed=11;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+ if(!S.eco)for(let i=0;i<60;i++){const x=r()*1240,y=r()*1754;if(x>120&&x<1120&&y>120&&y<1640&&!(y<380||y>1500))continue;const c=C[i%5];s+=i%2?`<rect x="${x}" y="${y}" width="22" height="10" rx="3" fill="${c}" transform="rotate(${r()*360} ${x} ${y})"/>`:`<circle cx="${x}" cy="${y}" r="7" fill="${c}"/>`}
+ const e=S.eco;
+ return [{html:`<div class="sw"><div class="rays"></div><svg class="conf" viewBox="0 0 1240 1754">${s}</svg><div class="fr"></div>${S.sch?`<div class="ctr top">${esc(S.sch)}</div>`:''}<div class="ctr title">${T('نجم الأسبوع','نجمة الأسبوع')}</div>
+ <svg class="bigstar" viewBox="0 0 200 190"><defs><linearGradient id="sg${++UID}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${e?'#fff':'#fff1b8'}"/><stop offset=".55" stop-color="${e?'#fff':'#F6D47E'}"/><stop offset="1" stop-color="${e?'#fff':'#E2B85A'}"/></linearGradient></defs><polygon points="100,6 126,68 194,72 142,116 158,182 100,146 42,182 58,116 6,72 74,68" fill="url(#sg${UID})" stroke="${e?'#222':'#a87a26'}" stroke-width="4" stroke-linejoin="round"/><polygon points="100,22 120,74 176,78 134,114 147,166 100,136 53,166 66,114 24,78 80,74" fill="none" stroke="${e?'#222':'#fff6d8'}" stroke-width="1.6" stroke-dasharray="4 3"/></svg>
+ <div class="ctr name">${NM(n,{s:120,max:8,s2:72,max2:12})}</div>${clsTxt()?`<div class="ctr cl">${esc(clsTxt())}</div>`:''}
+ <div class="ctr why">${T('استحقّ اللقب','استحقّت اللقب')}<br><span>${esc(why)}</span></div>${S.star.week?`<div class="ctr week">${esc(S.star.week)}</div>`:''}
+ <div class="sig" style="right:150px"><small>${TCH('المعلم','المعلمة')}</small><div class="l"></div>${esc(S.tch)}</div><div class="sig" style="left:150px"><small>التاريخ</small><div class="l"></div>${today()}</div></div>`}]}
+
+/* ---------- PRIDE ---------- */
+const PR=[['شارك مشاركة مميزة بالحصة','شاركت مشاركة مميزة بالحصة'],['ساعد زميله بدون ما أحد يطلب منه','ساعدت زميلتها بدون ما أحد يطلب منها'],['حلّ كل واجباته بإتقان','حلّت كل واجباتها بإتقان'],['كان قدوة بأخلاقه واحترامه','كانت قدوة بأخلاقها واحترامها'],['تحسّن مستواه بشكل واضح','تحسّن مستواها بشكل واضح'],['كان مبدع بأفكاره اليوم','كانت مبدعة بأفكارها اليوم']];
+const PCOL=[{bg:'#fff6f0',ac:'#e8743b',dk:'#a8461a',lt:'#ffe2cf'},{bg:'#f1f9f4',ac:'#2f9e63',dk:'#1c6b41',lt:'#d4efdf'},{bg:'#f3f0ff',ac:'#7a5bd6',dk:'#4d33a0',lt:'#e3dbff'},{bg:'#fffaeb',ac:'#C9962F',dk:'#7a5512',lt:'#fbe9b8'}];
+function sheetsPride(){const L=names().filter(on);return chunk(L,4).map(g=>({html:`<div class="page p4">${g.map((n,i)=>{const c=PCOL[i];const v=S.pride.rs[n]??0;const rs=v==='c'?esc((S.pride.cu||{})[n]||'............................'):T(...PR[v]||PR[0]);return `<div class="slot"><span class="cut">✂</span><div class="pn" style="--bg:${c.bg};--ac:${c.ac};--dk:${c.dk};--lt:${c.lt}"><div class="hd"><div class="em">💌</div><div class="t">رسالة فخر</div></div><div class="to">إلى ولي أمر ${T('الطالب','الطالبة')}</div><div class="nm">${NM(n,{s:64,max:10,s2:40,max2:13})}</div><div class="cl">${esc(clsTxt())}</div><div class="tx">يسعدني أشارككم فخري ${T('بابنكم','بابنتكم')} اليوم، ${T('لأنه','لأنها')}:<br><span class="rs">${rs}</span></div><div class="th">شكرًا لدعمكم ومتابعتكم 🤍</div><div class="sg"><div><div class="u">${esc(S.tch)}</div>${TCH('المعلم','المعلمة')}</div><div><div class="u">${today()}</div>التاريخ</div></div></div></div>`}).join('')}</div>${foot}`}))}
+
+/* ---------- DESK ---------- */
+const DCOL=[{bg:'#eef5ff',dk:'#1f3f8a',ac:'#3b6fd8',d:['⭐','📚']},{bg:'#fff4e8',dk:'#8a3f12',ac:'#e8743b',d:['🚀','✏️']},{bg:'#f1f9f4',dk:'#1c6b41',ac:'#2f9e63',d:['🌱','💡']},{bg:'#f6ecff',dk:'#4d1f8a',ac:'#8a4fd6',d:['🎨','🌟']}];
+const MOT=[['أنا أقدر 💪','وكل يوم أتعلّم شي جديد'],[()=>T('أنا مبدع ✨','أنا مبدعة ✨'),'وأفكاري تفرق'],[()=>T('أنا بطل 🏆','أنا بطلة 🏆'),'وما أستسلم أبد'],['أنا أحب أتعلّم 📖','والسؤال أول طريق الفهم']];
+function sheetsDesk(){const L=names().filter(on);return chunk(L,2).map((g,pi)=>({html:`<div class="page d2r">${g.map((n,i)=>{const k=(pi*2+i)%4;const c=DCOL[k];const m=MOT[k];const m1=typeof m[0]==='function'?m[0]():m[0];const v=`--bg:${c.bg};--dk:${c.dk};--ac:${c.ac}`;
+ return `<div class="slot" style="display:block"><span class="cut">✂</span><div class="tent"><div class="fold"><span>اطوِ هنا</span></div><div class="face back" style="${v}"><div class="mt">${m1}<small>${m[1]}</small></div><span class="dec" style="top:40px;right:60px">${c.d[0]}</span><span class="dec" style="bottom:40px;left:60px">${c.d[1]}</span></div><div class="face" style="${v}"><div class="nm">${NM(n,{s:150,max:9,s2:96,max2:10})}</div><div class="cl">${esc(clsTxt())}</div><span class="dec" style="top:40px;right:60px">${c.d[0]}</span><span class="dec" style="bottom:50px;left:60px">${c.d[1]}</span><div class="bar"></div></div></div></div>`}).join('')}</div><div class="foot">مطبعة الصف · @SaudAljjasem — اطبع، قص، واطوِ على الخط</div>`}))}
+
+const SHEETS={cards:sheetsCards,cert:sheetsCert,coup:sheetsCoup,star:sheetsStar,pride:sheetsPride,desk:sheetsDesk};
+
+/* ---------- OPTIONS UI ---------- */
+function stuList(extra,wrap){const L=names();if(!L.length)return '<div class="empty">اكتب أسماء طلابك فوق أول 👆</div>';
+ return `<div class="btns" style="margin:0"><button class="btn sm ghost" data-all="1">تحديد الكل</button><button class="btn sm ghost" data-all="0">إلغاء الكل</button></div><div class="stu" ${wrap?'style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))"':''}>${L.map(n=>`<label class="r" ${wrap?'style="flex-wrap:wrap"':''}><input type="checkbox" data-on="${esc(n)}" ${on(n)?'checked':''}><span class="nm">${lbl(n)}</span>${extra?extra(n):''}</label>`).join('')}</div>`}
+function renderOpts(){const t=S.tab;let h='';
+ if(t==='cards'){h=`<div class="opts"><div><label class="t">اللقب على البطاقة</label><input type="text" id="o_badge" value="${esc(S.badge)}" placeholder="${T('بطل التعاون','بطلة التعاون')}"></div></div>
+ <details class="ed"><summary>✏️ أسماء المهارات الست (غيّرها نفس ما تبي)</summary><div class="hint" style="margin:8px 0 4px">هني تكتب <b style="color:var(--gold2)">اسم المهارة بس</b> (مثل: تلاوة، حفظ، تجارب). <b style="color:var(--gold2)">الدرجات</b> تعدّلها من زر «✏️ تعديل الدرجات» جنب اسم كل ${T('طالب','طالبة')} 👇</div><div class="sc6">${S.skills.map((k,i)=>`<div><div class="hint" style="margin:0 0 2px;text-align:center">المهارة ${ar(i+1)}</div><input type="text" data-sk="${i}" value="${esc(k)}" maxlength="10" placeholder="اسم المهارة"></div>`).join('')}</div></details>
+ <div class="hint">اختر مستوى كل ${T('طالب','طالبة')}. الرقم الكبير = متوسط المهارات تلقائيًا. تقدر تعدّل الدرجات من زر «تعديل الدرجات».</div>
+ ${stuList(n=>`<select data-tier="${esc(n)}">${TIERS[S.g].map(([k,l],i)=>`<option value="${i}" ${tierIdx(n)===i?'selected':''}>${l}</option>`).join('')}</select><button class="btn sm ghost" data-edsc="${esc(n)}" style="padding:4px 8px;white-space:nowrap">✏️ تعديل الدرجات</button>`)}<div id="scEd"></div>`}
+ if(t==='cert'){h=`<div class="opts"><div><label class="t">التصميم</label><div class="dsg">${['كلاسيكي','أسود وذهبي','ألوان للصغار'].map((l,i)=>`<button data-d="${i+1}" class="${S.cert.d==i+1?'on':''}">${l}</button>`).join('')}</div></div>
+ <div><label class="t">سبب التقدير <span style="color:var(--mut);font-weight:600">(اختار من القائمة 👇 أو اكتبه بنفسك)</span></label><select id="o_rsn">${RSN.map((r,i)=>`<option value="${i}" ${S.cert.rsn==i?'selected':''}>${T(...r)}</option>`).join('')}<option value="c" ${S.cert.rsn==='c'?'selected':''}>✍️ أكتبه بنفسي…</option></select></div>
+ ${S.cert.rsn==='c'?`<div><label class="t">اكتب السبب</label><input type="text" id="o_rc" value="${esc(S.cert.custom)}" placeholder="مثال: حفظ جزء عمّ"></div>`:''}
+ <div><label class="t">التاريخ</label><input type="text" id="o_cd" value="${esc(S.cert.date)}" placeholder="${today()}"></div></div>
+ <div class="hint">شهادة لكل ${T('طالب','طالبة')} محدد، على ورقة A4 بالعرض.${S.eco?' (النسخة الاقتصادية: أبيض وأسود بدون خلفيات)':S.cert.d==2?' (التصميم الأسود يصرف حبر، يناسب أكثر للإرسال بالواتساب. أو اختار «اقتصادي» فوق)':''}</div>${stuList()}`}
+ if(t==='coup'){h=`<div class="hint" style="margin-bottom:8px">الورقة فيها ٨ كوبونات. اختر شنو ينطبع بكل خانة:</div><div class="opts">${S.coup.slots.map((k,i)=>`<div><label class="t">خانة ${ar(i+1)}</label><select data-slot="${i}">${CPN.map((l,j)=>`<option value="${j}" ${k==j?'selected':''}>${CP[j].e} ${j===0?T('تقعد','تقعدين')+' مكان '+TCH('المعلم','المعلمة'):j===3?T('مساعد ','مساعدة ')+TCH('المعلم','المعلمة'):l}</option>`).join('')}</select></div>`).join('')}</div>
+ <div class="opts"><div><label class="t">🎁 مكافأة كوبون المفاجأة</label><input type="text" id="o_rw" value="${esc(S.coup.reward)}" placeholder="اتركها فاضية وتكتبها بالقلم"></div><div><label class="t">عدد الأوراق</label><input type="number" id="o_pg" min="1" max="10" value="${S.coup.pages}"></div><div><label class="t">يبدأ الترقيم من</label><input type="number" id="o_st" min="1" value="${S.coup.start}"></div></div>`}
+ if(t==='star'){const L=names();h=`<div class="opts"><div><label class="t">${T('النجم','النجمة')}</label><select id="o_who">${L.map(n=>`<option value="${esc(n)}" ${S.star.who===n?'selected':''}>${esc(n)}${dupN(n)>1?' ('+ar(dupN(n))+')':''}</option>`).join('')}</select></div>
+ <div><label class="t">سبب اللقب <span style="color:var(--mut);font-weight:600">(اختار من القائمة 👇 أو اكتبه بنفسك)</span></label><select id="o_why">${WHY.map((w,i)=>`<option value="${i}" ${S.star.why==i?'selected':''}>${T(...w)}</option>`).join('')}<option value="c" ${S.star.why==='c'?'selected':''}>✍️ أكتبه بنفسي…</option></select></div>
+ ${S.star.why==='c'?`<div><label class="t">اكتب السبب</label><input type="text" id="o_wc" value="${esc(S.star.custom)}"></div>`:''}
+ <div><label class="t">الأسبوع</label><input type="text" id="o_wk" value="${esc(S.star.week)}" placeholder="مثال: الأسبوع الثاني من ديسمبر"></div></div>${L.length?'':'<div class="empty">اكتب أسماء طلابك فوق أول 👆</div>'}`}
+ if(t==='pride'){h=`<div class="hint">٤ رسائل بكل ورقة. لكل ${T('طالب','طالبة')} <b style="color:var(--gold2)">اختار السبب من القائمة 👇</b> أو اختار «✍️ أكتبه بنفسي» واكتب السبب.</div>${stuList(n=>{const v=S.pride.rs[n]??0;return `<span class="hint" style="margin:0">السبب:</span><select data-pr="${esc(n)}" style="max-width:190px">${PR.map((r,i)=>`<option value="${i}" ${v==i?'selected':''}>${T(...r)}</option>`).join('')}<option value="c" ${v==='c'?'selected':''}>✍️ أكتبه بنفسي…</option></select>${v==='c'?`<input type="text" data-prc="${esc(n)}" value="${esc((S.pride.cu||{})[n]||'')}" placeholder="اكتب السبب" style="flex-basis:100%;margin-top:6px;padding:6px 10px;font-size:15px">`:''}`},1)}`}
+ if(t==='desk'){h=`<div class="hint">بطاقتين بكل ورقة: اطبع، قص، واطوِ. وجه للمعلم فيه الاسم، ووجه ${T('للطالب','للطالبة')} فيه جملة تحفيزية.</div>${stuList()}`}
+ $('#opts').innerHTML=h;
+ document.querySelectorAll('#tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+}
+function build(target,zoomed){const sh=SHEETS[S.tab]();const el=$(target);
+ if(!sh.length){el.innerHTML=zoomed?'<div class="empty">ما فيه شي للطباعة… اكتب الأسماء أو حدّد الطلاب 👆</div>':'';return 0}
+ el.innerHTML=sh.map(s=>`<div class="sheet ${s.land?'land':''}"><div class="in ${S.eco&&!s.noeco?'eco':''}">${s.html}</div></div>`).join('');return sh.length}
+let rt;function preview(){clearTimeout(rt);rt=setTimeout(()=>{const n=build('#pv',1);$('#pgCnt').textContent=n?`${ar(n)} ${n>2&&n<11?'أوراق':'ورقة'}`:''},120)}
+function refresh(){renderOpts();preview();save()}
+
+/* ---------- top controls ---------- */
+function syncTop(){document.querySelectorAll('#gSeg button').forEach(b=>b.classList.toggle('on',b.dataset.g===S.g));
+ document.querySelectorAll('#eSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.e===+S.eco));
+ document.querySelectorAll('#tgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.tg===S.tg));
+ const n=names().length;$('#cnt').textContent=n?`${ar(n)} ${T('طالب','طالبة')}`:''}
+$('#gSeg').onclick=e=>{const g=e.target.closest('button')?.dataset.g;if(!g)return;S.g=g;syncTop();refresh()};
+$('#eSeg').onclick=e=>{const v=e.target.closest('button')?.dataset.e;if(v==null)return;S.eco=+v;syncTop();refresh()};
+$('#tgSeg').onclick=e=>{const v=e.target.closest('button')?.dataset.tg;if(!v)return;S.tg=v;syncTop();refresh()};
+for(const k of ['tch','sub','sch','cls','names']){const el=$('#'+k);el.value=S[k]||'';el.addEventListener('input',()=>{S[k]=el.value;syncTop();save();preview();if(k==='names'){clearTimeout(el._t);el._t=setTimeout(renderOpts,500)}})}
+$('#tabs').onclick=e=>{const t=e.target.closest('.tab')?.dataset.t;if(!t)return;S.tab=t;refresh()};
+$('#opts').addEventListener('input',e=>{const x=e.target;
+ if(x.id==='o_badge')S.badge=x.value;if(x.dataset.sk!=null){S.skills[+x.dataset.sk]=x.value;if(/^[\s\d٠-٩]+$/.test(x.value))toast('هذي خانة اسم المهارة 🙂 الدرجة تعدّلها من «تعديل الدرجات»')}
+ if(x.id==='o_rc')S.cert.custom=x.value;if(x.id==='o_cd')S.cert.date=x.value;
+ if(x.id==='o_rw')S.coup.reward=x.value;if(x.id==='o_pg')S.coup.pages=x.value;if(x.id==='o_st')S.coup.start=x.value;
+ if(x.id==='o_wc')S.star.custom=x.value;if(x.dataset.prc!=null){S.pride.cu=S.pride.cu||{};S.pride.cu[x.dataset.prc]=x.value}if(x.id==='o_wk')S.star.week=x.value;
+ if(x.dataset.sc){const [n,i]=JSON.parse(x.dataset.sc);const a=[...scoresOf(n)];a[i]=Math.max(0,Math.min(99,+x.value||0));S.scores[n]=a}
+ save();preview()});
+$('#opts').addEventListener('change',e=>{const x=e.target;let re=0;
+ if(x.dataset.on!=null){S.off[x.dataset.on]=!x.checked}
+ if(x.dataset.tier!=null){S.tiers[x.dataset.tier]=+x.value;delete S.scores[x.dataset.tier]}
+ if(x.id==='o_rsn'){S.cert.rsn=x.value==='c'?'c':+x.value;re=1}
+ if(x.dataset.slot!=null)S.coup.slots[+x.dataset.slot]=+x.value;
+ if(x.id==='o_who')S.star.who=x.value;if(x.id==='o_why'){S.star.why=x.value==='c'?'c':+x.value;re=1}
+ if(x.dataset.pr!=null){S.pride.rs[x.dataset.pr]=x.value==='c'?'c':+x.value;re=1}
+ save();re?refresh():preview()});
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.all!=null){names().forEach(n=>S.off[n]=b.dataset.all==='0');refresh()}
+ if(b.dataset.d){S.cert.d=+b.dataset.d;refresh()}
+ if(b.dataset.edsc){e.preventDefault();const n=b.dataset.edsc;const sc=scoresOf(n);
+  $('#scEd').innerHTML=`<div class="box" style="margin:10px 0 0;padding:14px"><b style="color:var(--gold2)">درجات ${lbl(n)} (من ٠ لين ٩٩)</b><div class="sc6">${S.skills.map((k,i)=>`<div><div class="hint" style="margin:0 0 2px;text-align:center">${esc(k)}</div><input type="number" min="0" max="99" value="${sc[i]}" data-sc='${esc(JSON.stringify([n,i]))}'></div>`).join('')}</div></div>`}});
+$('#printBtn').onclick=()=>{const n=build('#printArea');if(!n){toast('ما فيه شي للطباعة… اكتب الأسماء أول');return}
+ document.fonts.ready.then(()=>setTimeout(()=>window.print(),300))};
+
+/* ---------- import from صفّي ---------- */
+function saffiClasses(){try{const c=JSON.parse(localStorage.getItem('saffi_classes'));if(Array.isArray(c))return c.filter(x=>x&&Array.isArray(x.names)&&x.names.length)}catch(e){}
+ try{const n=JSON.parse(localStorage.getItem('saffi_names'));if(Array.isArray(n)&&n.length)return[{n:'صفّي',names:n}]}catch(e){}return[]}
+function renderImport(){const C=saffiClasses();$('#impWrap').innerHTML=C.length?C.map((c,i)=>`<button class="btn sm ghost" data-imp="${i}">⬇️ جيب أسماء «${esc(c.n)}» من صفّي</button>`).join(' '):''}
+$('#impWrap').onclick=e=>{const i=e.target.closest('button')?.dataset.imp;if(i==null)return;const c=saffiClasses()[+i];S.names=c.names.join('\n');$('#names').value=S.names;if(!S.cls)S.cls=c.n;$('#cls').value=S.cls;syncTop();refresh();toast(`انضافت ${ar(c.names.length)} أسماء ✅`)};
+
+syncTop();renderImport();refresh();
+</script>
+</body>
+</html>
