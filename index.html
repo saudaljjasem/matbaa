@@ -272,7 +272,7 @@ footer a{color:var(--gold2)}
   </div>
   <div style="margin-top:14px"><label class="t">أسماء الطلاب (كل اسم بسطر)</label>
    <textarea id="names" placeholder="بدر&#10;فهد&#10;يوسف"></textarea>
-   <div class="btns"><span class="cnt" id="cnt"></span><span id="impWrap"></span></div>
+   <div class="btns"><span class="cnt" id="cnt"></span></div>
    <div class="priv">🔒 الأسماء تنحفظ بجهازك بس… ما تنحفظ بمكان ثاني</div>
   </div>
  </section>
@@ -487,13 +487,7 @@ $('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#printBtn').onclick=()=>{const n=build('#printArea');if(!n){toast('ما فيه شي للطباعة… اكتب الأسماء أول');return}
  document.fonts.ready.then(()=>setTimeout(()=>window.print(),300))};
 
-/* ---------- import from صفّي ---------- */
-function saffiClasses(){try{const c=JSON.parse(localStorage.getItem('saffi_classes'));if(Array.isArray(c))return c.filter(x=>x&&Array.isArray(x.names)&&x.names.length)}catch(e){}
- try{const n=JSON.parse(localStorage.getItem('saffi_names'));if(Array.isArray(n)&&n.length)return[{n:'صفّي',names:n}]}catch(e){}return[]}
-function renderImport(){const C=saffiClasses();$('#impWrap').innerHTML=C.length?C.map((c,i)=>`<button class="btn sm ghost" data-imp="${i}">⬇️ جيب أسماء «${esc(c.n)}» من صفّي</button>`).join(' '):''}
-$('#impWrap').onclick=e=>{const i=e.target.closest('button')?.dataset.imp;if(i==null)return;const c=saffiClasses()[+i];S.names=c.names.join('\n');$('#names').value=S.names;if(!S.cls)S.cls=c.n;$('#cls').value=S.cls;syncTop();refresh();toast(`انضافت ${ar(c.names.length)} أسماء ✅`)};
-
-syncTop();renderImport();refresh();
+syncTop();refresh();
 </script>
 </body>
 </html>
