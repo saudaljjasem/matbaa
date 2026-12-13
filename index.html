@@ -250,6 +250,11 @@ footer a{color:var(--gold2)}
  #printArea .sheet.land>.in{transform-origin:0 0;transform:translateX(1240px) rotate(90deg)}
 }
 #printArea{display:none}
+.clsbar{margin:0 0 14px;padding:12px 14px;border:1.5px solid var(--gold,#E2B85A);border-radius:16px;background:rgba(226,184,90,.07)}
+.clsrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.clsrow select{flex:1;min-width:150px;font:inherit;font-size:17px;padding:10px 12px;border-radius:12px}
+.mini{font:inherit;font-size:15px;padding:9px 14px;border-radius:12px;border:0;cursor:pointer;background:var(--gold,#E2B85A);color:#14130E;white-space:nowrap}
+.mini.ghost{background:transparent;border:1.5px solid #8a8370;color:inherit}
 </style>
 </head>
 <body>
@@ -263,6 +268,7 @@ footer a{color:var(--gold2)}
 <main>
  <section class="box">
   <h2>١. بيانات صفّك</h2>
+  <div class="clsbar"><label class="t">صفوفي</label><div class="clsrow"><select id="clsSel" aria-label="اختر الصف"></select><button class="mini" id="clsAdd" type="button">➕ صف جديد</button><button class="mini ghost" id="clsDel" type="button">🗑️ حذف الصف</button></div><div class="hint" style="margin:4px 0 0">كل صف أسماؤه وبطاقاته محفوظة لحاله… بدّل بينها بضغطة</div></div>
   <div class="grid">
    <div><label class="t">اسم المعلم / المعلمة</label><input type="text" id="tch" placeholder="مثال: أ. سعود"></div>
    <div><label class="t">أنا</label><div class="seg" id="tgSeg"><button data-tg="m">معلم</button><button data-tg="f">معلمة</button></div></div>
@@ -307,7 +313,15 @@ const D={g:'b',eco:0,tg:'m',tch:'',sub:'',sch:'',cls:'',names:'',tab:'cards',
  star:{who:'',why:0,custom:'',week:''},pride:{rs:{},date:''},desk:{}};
 let S=Object.assign({},D,store.get());
 for(const k of ['cert','coup','star','pride'])S[k]=Object.assign({},D[k],S[k]||{});
-const save=()=>store.set(S);
+/* ---------- classes (صفوفي) ---------- */
+const CF=['cls','names','g','tiers','scores','off','star','pride','desk'];
+const snap=()=>{const o={};for(const k of CF)o[k]=JSON.parse(JSON.stringify(S[k]??D[k]));return o};
+const blankCls=n=>{const o={};for(const k of CF)o[k]=JSON.parse(JSON.stringify(D[k]));o.g=S.g||D.g;o.cls=n;return o};
+if(!Array.isArray(S.classes)||!S.classes.length){S.classes=[snap()];S.cur=0}
+if(!(S.cur>=0&&S.cur<S.classes.length))S.cur=0;
+const loadCls=i=>{S.cur=i;const c=S.classes[i];for(const k of CF)S[k]=JSON.parse(JSON.stringify(c[k]??D[k]));for(const k of ['star','pride'])S[k]=Object.assign({},D[k],S[k]||{})};
+loadCls(S.cur);
+const save=()=>{S.classes[S.cur]=snap();store.set(S)};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
@@ -493,6 +507,14 @@ $('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#printBtn').onclick=()=>{const n=build('#printArea');if(!n){toast('ما فيه شي للطباعة… اكتب الأسماء أول');return}
  document.fonts.ready.then(()=>setTimeout(()=>window.print(),300))};
 
+const clsName=(c,i)=>(c.cls||'').trim()||('صف '+ar(i+1));
+function drawCls(){const sel=$('#clsSel');sel.innerHTML=S.classes.map((c,i)=>{const n=(c.names||'').split('\n').filter(x=>x.trim()).length;return `<option value="${i}">${esc(clsName(c,i))}${n?' ('+ar(n)+')':''}</option>`}).join('');sel.value=S.cur;$('#clsDel').disabled=S.classes.length<2;$('#clsDel').style.opacity=S.classes.length<2?.45:1}
+function showCls(){for(const k of ['cls','names']){$('#'+k).value=S[k]||''}drawCls();syncTop();refresh()}
+$('#clsSel').onchange=e=>{save();loadCls(+e.target.value);store.set(S);showCls();toast('انتقلت إلى '+clsName(S.classes[S.cur],S.cur)+' ✅')};
+$('#clsAdd').onclick=()=>{save();S.classes.push(blankCls(''));loadCls(S.classes.length-1);save();showCls();const c=$('#cls');c.focus();toast('صف جديد ✨ اكتب اسمه وأسماء طلابه')};
+$('#clsDel').onclick=()=>{if(S.classes.length<2)return;const nm=clsName(S.classes[S.cur],S.cur);if(!confirm('أكيد تبي تحذف «'+nm+'» وأسماء طلابه؟'))return;S.classes.splice(S.cur,1);loadCls(Math.max(0,S.cur-1));save();showCls();toast('انحذف «'+nm+'»')};
+for(const k of ['cls','names'])$('#'+k).addEventListener('input',()=>{clearTimeout(drawCls._t);drawCls._t=setTimeout(drawCls,300)});
+drawCls();
 syncTop();refresh();
 </script>
 </body>
